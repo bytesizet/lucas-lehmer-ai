@@ -1,0 +1,157 @@
+#include "test_harness.hpp"
+
+#include <chrono>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+#include <sstream>
+#include <string>
+#include <thread>
+
+#if defined(_WIN32)
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
+namespace {
+
+int run_cmd(const std::string& cmd, std::string* out = nullptr) {
+#if defined(_WIN32)
+    std::string full = "\"" + cmd + " 2>&1\"";
+    FILE* pipe = _popen(full.c_str(), "r");
+#else
+    std::string full = cmd + " 2>&1";
+    FILE* pipe = popen(full.c_str(), "r");
+#endif
+    if (!pipe) {
+        return -1;
+    }
+    char buf[512];
+    std::string captured;
+    while (std::fgets(buf, sizeof(buf), pipe) != nullptr) {
+        captured += buf;
+    }
+#if defined(_WIN32)
+    int rc = _pclose(pipe);
+#else
+    int rc = pclose(pipe);
+#endif
+    if (out) {
+        *out = captured;
+    }
+    return rc;
+}
+
+} // namespace
+
+int main(int argc, char* argv[]) {
+    if (argc < 2) {
+        std::cerr << "Usage: test_cli_integration <path-to-llv>\n";
+        return 2;
+    }
+    const std::string llv = argv[1];
+    const auto temp_dir = std::filesystem::temp_directory_path() / "llv_test_cli_int";
+    std::error_code ec;
+    std::filesystem::remove_all(temp_dir, ec);
+    std::filesystem::create_directories(temp_dir, ec);
+
+    // 1. Prime Mersenne test (p = 127) with --json -> exit 0
+    {
+        std::string out;
+        int rc = run_cmd("\"" + llv + "\" test 127 --threads 2 --json", &out);
+        LLV_CHECK_EQ(rc, 0);
+        LLV_CHECK(out.find("\"exponent\":127") != std::string::npos);
+        LLV_CHECK(out.find("\"mersenne_prime\":true") != std::string::npos);
+        LLV_CHECK(out.find("\"status\":\"prime\"") != std::string::npos);
+    }
+
+    // 2. Composite Mersenne test (p = 23) -> exit 1
+    {
+        std::string out;
+        int rc = run_cmd("\"" + llv + "\" test 23 --threads 2", &out);
+        LLV_CHECK_EQ(rc, 1);
+        LLV_CHECK(out.find("COMPOSITE") != std::string::npos);
+    }
+
+    // 3. Invalid / composite exponent (p = 100000000) -> exit 2
+    {
+        std::string out;
+        int rc = run_cmd("\"" + llv + "\" test 100000000", &out);
+        LLV_CHECK_EQ(rc, 2);
+    }
+
+    // 4. Signal interruption + resume integration test
+#if defined(_WIN32)
+    {
+        // Run p = 19937 with 1 thread so it runs long enough (~5s) to be interrupted mid-run
+        std::string cmd_line = "\"" + llv + "\" test 19937 --threads 1 --check-interval 0 --checkpoint-dir \"" +
+                               temp_dir.string() + "\"";
+        STARTUPINFOA si{};
+        si.cb = sizeof(si);
+        PROCESS_INFORMATION pi{};
+        std::vector<char> mutable_cmd(cmd_line.begin(), cmd_line.end());
+        mutable_cmd.push_back('\0');
+
+        BOOL created = CreateProcessA(
+            nullptr,
+            mutable_cmd.data(),
+            nullptr,
+            nullptr,
+            FALSE,
+            CREATE_NEW_PROCESS_GROUP,
+            nullptr,
+            nullptr,
+            &si,
+            &pi);
+        LLV_CHECK(created == TRUE);
+
+        if (created) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(500));
+            BOOL sent = GenerateConsoleCtrlEvent(CTRL_BREAK_EVENT, pi.dwProcessId);
+            LLV_CHECK(sent == TRUE);
+
+            DWORD wait_rc = WaitForSingleObject(pi.hProcess, 15000);
+            LLV_CHECK_EQ(wait_rc, WAIT_OBJECT_0);
+
+            DWORD exit_code = 999;
+            GetExitCodeProcess(pi.hProcess, &exit_code);
+            LLV_CHECK_EQ(exit_code, 2UL);
+
+            CloseHandle(pi.hThread);
+            CloseHandle(pi.hProcess);
+
+            // Verify checkpoint exists, inspect with `llv info`, then `llv resume` to completion!
+            const auto ckpt_a = temp_dir / "19937.ckpt.a";
+            LLV_CHECK(std::filesystem::exists(ckpt_a));
+
+            std::string info_out;
+            int info_rc = run_cmd("\"" + llv + "\" info \"" + ckpt_a.string() + "\" --json", &info_out);
+            LLV_CHECK_EQ(info_rc, 0);
+            LLV_CHECK(info_out.find("\"exponent\":19937") != std::string::npos);
+
+            std::string resume_out;
+            int resume_rc = run_cmd(
+                "\"" + llv + "\" resume \"" + ckpt_a.string() + "\" --threads 8 --check-interval 0 --json",
+                &resume_out);
+            LLV_CHECK_EQ(resume_rc, 0);
+            LLV_CHECK(resume_out.find("\"status\":\"prime\"") != std::string::npos);
+        }
+    }
+#endif
+
+    // 5. Corrupt checkpoint -> `llv info` exits with code 2
+    {
+        const auto bad_ckpt = temp_dir / "bad.ckpt";
+        {
+            std::ofstream ofs(bad_ckpt, std::ios::binary);
+            ofs << "NOT_A_VALID_CHECKPOINT";
+        }
+        std::string out;
+        int rc = run_cmd("\"" + llv + "\" info \"" + bad_ckpt.string() + "\"", &out);
+        LLV_CHECK_EQ(rc, 2);
+    }
+
+    std::filesystem::remove_all(temp_dir, ec);
+    return ::llv::test::failure_count() == 0 ? 0 : 1;
+}

@@ -1,0 +1,5 @@
+{
+  "summary": "Interactive performance profile chart comparing Goldilocks, Proth448, and Proth832 iterations/sec across square matrix sizes from 8x8 to 2048x2048.",
+  "updatedAt": "2026-11-23T17:57:59.665368900Z",
+  "userFacing": true
+}

@@ -1,0 +1,13 @@
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/llv_core.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/llv.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_preflight.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_goldilocks.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_scalar_ll.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_transpose.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_avx_ll.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_checkpoint.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_gerbicz_li.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test_cli_integration.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/test.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/edit_cache.dir
+D:/Github/damcclos/bytesizetcode/src/videos/2026-11-22-skills-ai-cannot-automate/repos/8-mersenne/build/CMakeFiles/rebuild_cache.dir

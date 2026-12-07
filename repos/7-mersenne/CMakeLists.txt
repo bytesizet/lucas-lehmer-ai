@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.20)
+project(mersenne_llv VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+if(MSVC)
+    add_compile_options(/W4 /O2)
+else()
+    add_compile_options(-Wall -Wextra)
+    if(NOT CMAKE_BUILD_TYPE)
+        set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+    endif()
+endif()
+
+# Core library
+add_library(llv_core STATIC
+    src/preflight/preflight.cpp
+    src/engine/scalar_ntt_backend.cpp
+    src/engine/avx_ntt_backend.cpp
+    src/checkpoint/checkpoint.cpp
+    src/integrity/gerbicz_li.cpp
+)
+
+target_include_directories(llv_core PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+# CLI executable
+add_executable(llv
+    src/cli/main.cpp
+)
+target_link_libraries(llv PRIVATE llv_core)
+
+# Testing
+enable_testing()
+
+foreach(test_name IN ITEMS
+    test_preflight
+    test_goldilocks
+    test_scalar_ll
+    test_transpose
+    test_avx_ll
+    test_checkpoint
+    test_gerbicz_li)
+    add_executable(${test_name} tests/${test_name}.cpp)
+    target_link_libraries(${test_name} PRIVATE llv_core)
+    target_include_directories(${test_name} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+    add_test(NAME ${test_name} COMMAND ${test_name})
+endforeach()
+
+add_executable(test_cli_integration tests/test_cli_integration.cpp)
+target_include_directories(test_cli_integration PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)
+add_test(NAME test_cli_integration COMMAND test_cli_integration $<TARGET_FILE:llv>)

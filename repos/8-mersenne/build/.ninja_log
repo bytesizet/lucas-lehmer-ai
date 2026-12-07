@@ -1,0 +1,9 @@
+# ninja log v7
+2	316	8173315390512832	CMakeFiles/llv_core.dir/src/preflight/preflight.cpp.obj	c006f34a98084822
+5	467	8173315390542802	CMakeFiles/llv_core.dir/src/engine/scalar_ntt_backend.cpp.obj	a95bf456e417f31e
+12	631	8173315390612813	CMakeFiles/llv_core.dir/src/integrity/gerbicz_li.cpp.obj	cd53c1465a8b50b3
+10	856	8173315390587839	CMakeFiles/llv_core.dir/src/checkpoint/checkpoint.cpp.obj	7df7dd68164c1a7f
+7	1242	8173315390567842	CMakeFiles/llv_core.dir/src/engine/avx_ntt_backend.cpp.obj	48fcbb6c33b34623
+1242	1295	8173315402915143	libllv_core.a	4c36cb886f7eca14
+15	1600	8173315390637884	CMakeFiles/llv.dir/src/cli/main.cpp.obj	d2721500d1be4f77
+1600	1677	8173315406499227	llv.exe	fd41882f964517a0

@@ -1,0 +1,192 @@
+[
+  {
+    "index": 1,
+    "conversation_id": "a6336416-bbeb-474b-b2d5-a9023975bf0b",
+    "project": "mersenne",
+    "title": "Lucas Lehmer Verifier Implementation Spec",
+    "started_at": "2026-11-22T19:17:51Z",
+    "last_modified_time": "2026-11-22 19:23:11.4630153+00:00",
+    "step_count": 37,
+    "folder": "01-2026-11-22-mersenne-lucas-lehmer-verifier-implementation-spec-a6336416",
+    "artifacts": []
+  },
+  {
+    "index": 2,
+    "conversation_id": "bd43cc88-6c3e-46d1-8e08-0ed63f6bb9c0",
+    "project": "mersenne-ntt",
+    "title": "Llvt Cpp Tool Specification",
+    "started_at": "2026-11-22T19:44:19Z",
+    "last_modified_time": "2026-11-22 19:50:51.6946597+00:00",
+    "step_count": 42,
+    "folder": "02-2026-11-22-mersenne-ntt-llvt-cpp-tool-specification-bd43cc88",
+    "artifacts": []
+  },
+  {
+    "index": 3,
+    "conversation_id": "6811a60c-2032-4291-8718-1a32338300ee",
+    "project": "mersenne",
+    "title": "Lucas-Lehmer CLI Tool Design",
+    "started_at": "2026-11-22T19:14:11Z",
+    "last_modified_time": "2026-11-22 21:31:31.5955114+00:00",
+    "step_count": 56,
+    "folder": "03-2026-11-22-mersenne-lucas-lehmer-cli-tool-design-6811a60c",
+    "artifacts": []
+  },
+  {
+    "index": 4,
+    "conversation_id": "7c709faa-d2b0-4965-bf34-01c28f796e5f",
+    "project": "mersenne",
+    "title": "Openspec Apply Change Command",
+    "started_at": "2026-11-23T15:44:43Z",
+    "last_modified_time": "2026-11-23 15:52:51.3908951+00:00",
+    "step_count": 110,
+    "folder": "04-2026-11-23-mersenne-openspec-apply-change-command-7c709faa",
+    "artifacts": []
+  },
+  {
+    "index": 5,
+    "conversation_id": "da9d844e-15cd-4283-a3da-40756c37ae43",
+    "project": "mersenne",
+    "title": "Explaining Scalar NTT Backend Copy And Fill",
+    "started_at": "2026-11-23T16:00:11Z",
+    "last_modified_time": "2026-11-23 16:12:36.0302227+00:00",
+    "step_count": 101,
+    "folder": "05-2026-11-23-mersenne-explaining-scalar-ntt-backend-copy-and-fill-da9d844e",
+    "artifacts": []
+  },
+  {
+    "index": 6,
+    "conversation_id": "0183ad99-eb52-4367-921d-bca0ea401d4b",
+    "project": "mersenne",
+    "title": "Exploring Smaller Matrix Sizes",
+    "started_at": "2026-11-23T16:25:45Z",
+    "last_modified_time": "2026-11-23 17:09:56.4683954+00:00",
+    "step_count": 86,
+    "folder": "06-2026-11-23-mersenne-exploring-smaller-matrix-sizes-0183ad99",
+    "artifacts": []
+  },
+  {
+    "index": 7,
+    "conversation_id": "55c8aa2a-c332-4afe-9d54-90b083527779",
+    "project": "mersenne",
+    "title": "OpenSpec Apply Change Command",
+    "started_at": "2026-11-23T17:10:45Z",
+    "last_modified_time": "2026-11-23 17:16:45.6943538+00:00",
+    "step_count": 112,
+    "folder": "07-2026-11-23-mersenne-openspec-apply-change-command-55c8aa2a",
+    "artifacts": []
+  },
+  {
+    "index": 8,
+    "conversation_id": "9cdcee0d-9e38-4e39-87a5-f93ddbbd0415",
+    "project": "mersenne",
+    "title": "Proth Primes Performance Exploration",
+    "started_at": "2026-11-23T17:24:22Z",
+    "last_modified_time": "2026-11-23 17:35:23.2237303+00:00",
+    "step_count": 69,
+    "folder": "08-2026-11-23-mersenne-proth-primes-performance-exploration-9cdcee0d",
+    "artifacts": []
+  },
+  {
+    "index": 9,
+    "conversation_id": "d0b875de-1d01-4393-9708-bf0499ca85ba",
+    "project": "mersenne",
+    "title": "OpenSpec Apply Change Command",
+    "started_at": "2026-11-23T17:38:29Z",
+    "last_modified_time": "2026-11-23 17:45:44.3249014+00:00",
+    "step_count": 111,
+    "folder": "09-2026-11-23-mersenne-openspec-apply-change-command-d0b875de",
+    "artifacts": []
+  },
+  {
+    "index": 10,
+    "conversation_id": "bc72e870-3001-448b-a2dc-5a298c60012d",
+    "project": "mersenne",
+    "title": "Matrix Performance Benchmarking Graph",
+    "started_at": "2026-11-23T17:49:54Z",
+    "last_modified_time": "2026-11-23 18:10:57.0557764+00:00",
+    "step_count": 102,
+    "folder": "10-2026-11-23-mersenne-matrix-performance-benchmarking-graph-bc72e870",
+    "artifacts": [
+      "square_matrix_perf.html",
+      "square_matrix_perf.html.metadata.json"
+    ]
+  },
+  {
+    "index": 11,
+    "conversation_id": "e825f075-2776-4f93-a5b9-cd8340476d1a",
+    "project": "mersenne",
+    "title": "Openspec Apply Change Command",
+    "started_at": "2026-11-23T18:13:15Z",
+    "last_modified_time": "2026-11-23 18:33:19.0099261+00:00",
+    "step_count": 136,
+    "folder": "11-2026-11-23-mersenne-openspec-apply-change-command-e825f075",
+    "artifacts": []
+  },
+  {
+    "index": 12,
+    "conversation_id": "570a7eb0-994f-40d1-b7a0-82f1c0e02aa2",
+    "project": "mersenne",
+    "title": "Openspec Propose GMP Implementation",
+    "started_at": "2026-11-23T18:39:42Z",
+    "last_modified_time": "2026-11-23 18:47:05.0777957+00:00",
+    "step_count": 73,
+    "folder": "12-2026-11-23-mersenne-openspec-propose-gmp-implementation-570a7eb0",
+    "artifacts": []
+  },
+  {
+    "index": 13,
+    "conversation_id": "886520f7-7dc5-4cca-a811-84eb584a8da2",
+    "project": "mersenne",
+    "title": "OpenSpec Apply Change",
+    "started_at": "2026-11-23T18:47:30Z",
+    "last_modified_time": "2026-11-23 19:08:21.726148+00:00",
+    "step_count": 129,
+    "folder": "13-2026-11-23-mersenne-openspec-apply-change-886520f7",
+    "artifacts": []
+  },
+  {
+    "index": 14,
+    "conversation_id": "49f961cf-11f2-4085-bbd1-6fc12771cb3e",
+    "project": "mersenne",
+    "title": "Multithreading GMP Karatsuba Implementation",
+    "started_at": "2026-11-23T19:11:17Z",
+    "last_modified_time": "2026-11-23 19:19:26.4208521+00:00",
+    "step_count": 57,
+    "folder": "14-2026-11-23-mersenne-multithreading-gmp-karatsuba-implementation-49f961cf",
+    "artifacts": []
+  },
+  {
+    "index": 15,
+    "conversation_id": "5a8d8ad4-c2da-417e-a4dc-4b7f7a5c5f5c",
+    "project": "mersenne",
+    "title": "Openspec Apply Change Command",
+    "started_at": "2026-11-23T19:45:14Z",
+    "last_modified_time": "2026-11-23 19:50:26.2915097+00:00",
+    "step_count": 72,
+    "folder": "15-2026-11-23-mersenne-openspec-apply-change-command-5a8d8ad4",
+    "artifacts": []
+  },
+  {
+    "index": 16,
+    "conversation_id": "96a3d470-2b93-4ca7-9956-5a8df5f2b7ba",
+    "project": "mersenne",
+    "title": "Openspec Propose Karatsuba Levels",
+    "started_at": "2026-11-23T19:58:44Z",
+    "last_modified_time": "2026-11-23 20:00:53.3867242+00:00",
+    "step_count": 60,
+    "folder": "16-2026-11-23-mersenne-openspec-propose-karatsuba-levels-96a3d470",
+    "artifacts": []
+  },
+  {
+    "index": 17,
+    "conversation_id": "2ecfd499-d92c-4510-af35-3482288ea3ed",
+    "project": "mersenne",
+    "title": "Openspec Apply Change Command",
+    "started_at": "2026-11-23T20:01:13Z",
+    "last_modified_time": "2026-11-23 20:06:16.0924315+00:00",
+    "step_count": 56,
+    "folder": "17-2026-11-23-mersenne-openspec-apply-change-command-2ecfd499",
+    "artifacts": []
+  }
+]
